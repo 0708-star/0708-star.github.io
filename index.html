@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>LetterDesk 商务英语信函助手</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Serif+SC:wght@600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0f2; --surface:#ffffff; --surface2:#f7f8f9; --ink:#17202e; --muted:#5d6a7a; --line:#dde2e8;
+  --navy:#162a4a; --navy2:#1e3a63; --accent:#b7791f; --accent-soft:#fdf3e0; --teal:#0f766e; --teal-soft:#e6f4f1;
+  --paper:#fffdf8; --paper-ink:#1d2733; --danger:#b42318; --radius:14px;
+  --shadow:0 10px 30px rgba(22,42,74,.10), 0 2px 6px rgba(22,42,74,.06);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#10151d; --surface:#182130; --surface2:#1d283c; --ink:#eef2f7; --muted:#a7b3c2; --line:#2c3a50;
+    --navy:#8fb0e6; --navy2:#a9c3ee; --accent:#e0a83e; --accent-soft:#2e2716; --teal:#4cc2b4; --teal-soft:#14322e;
+    --paper:#f7f2e7; --paper-ink:#1d2733; --shadow:0 10px 30px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,input,textarea{min-height:44px}
+a{color:var(--navy2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px 56px}
+
+/* ---------- header ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 4px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:42px;height:42px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:"Source Serif 4",Georgia,serif;font-weight:700;font-size:21px;flex:none}
+@media (prefers-color-scheme: dark){.brand-mark{background:#2a4a7f}}
+.brand b{font-size:17px;letter-spacing:.02em;display:block;line-height:1.2}
+.brand span{font-size:12px;color:var(--muted)}
+.top-note{font-size:12.5px;color:var(--muted);text-align:right}
+.top-note b{color:var(--ink)}
+
+.hero{padding:22px 0 8px}
+.hero h1{font-family:"Noto Serif SC",serif;font-size:clamp(26px,5vw,40px);line-height:1.25;margin:0 0 10px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:0;color:var(--muted);font-size:15px;max-width:640px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 16px;display:flex;align-items:baseline;gap:8px}
+.stat b{font-size:20px;font-family:"Source Serif 4",Georgia,serif}
+.stat span{font-size:12.5px;color:var(--muted)}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;font-size:13px;color:var(--muted)}
+.steps span{background:var(--surface2);border:1px solid var(--line);padding:7px 12px;border-radius:999px}
+.steps b{color:var(--teal);margin-right:5px}
+
+/* ---------- scenario picker ---------- */
+.section-label{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--muted);margin:30px 0 12px;text-transform:uppercase}
+.scenarios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scenario{border:1.5px solid var(--line);background:var(--surface);border-radius:var(--radius);padding:16px;text-align:left;cursor:pointer;display:flex;gap:13px;align-items:flex-start;transition:border-color .15s, box-shadow .15s;width:100%}
+.scenario:hover{border-color:var(--navy)}
+.scenario.active{border-color:var(--navy);box-shadow:0 0 0 3px color-mix(in srgb, var(--navy) 18%, transparent);background:var(--surface)}
+.scenario .ic{width:44px;height:44px;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;flex:none}
+.scenario.active .ic{background:var(--navy);color:#fff}
+.scenario b{font-size:15.5px;display:block;line-height:1.35}
+.scenario b small{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:var(--muted);font-size:12.5px;display:block;letter-spacing:.03em}
+.scenario p{margin:4px 0 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* ---------- layout ---------- */
+.layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start;margin-top:6px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.panel-head{padding:16px 20px 0}
+.panel-head h2{margin:0;font-size:17px}
+.panel-head p{margin:3px 0 0;font-size:13px;color:var(--muted)}
+.form-body{padding:16px 20px 20px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field label span{font-weight:400;color:var(--muted);font-size:12px;margin-left:4px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);padding:10px 12px;font-size:14.5px}
+.field textarea{min-height:74px;resize:vertical;line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px color-mix(in srgb, var(--navy) 16%, transparent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.divider{border:none;border-top:1px dashed var(--line);margin:18px 0}
+.subhead{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--teal);margin:0 0 12px;text-transform:uppercase}
+.tone-row{display:flex;gap:8px;flex-wrap:wrap}
+.tone-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer;font-size:13.5px;font-weight:500}
+.tone-btn.active{border-color:var(--navy);background:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){.tone-btn.active{background:#2a4a7f}}
+
+/* ---------- preview ---------- */
+.preview-panel{position:sticky;top:14px;overflow:hidden}
+.preview-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;background:var(--navy);color:#fff}
+@media (prefers-color-scheme: dark){.preview-bar{background:#22385e}}
+.preview-bar b{font-size:14px;letter-spacing:.04em}
+.preview-bar .wc{font-size:12px;opacity:.75}
+.actions{display:flex;gap:8px;flex-wrap:wrap;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.btn{border-radius:9px;padding:9px 16px;cursor:pointer;font-size:14px;font-weight:700;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;gap:7px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn:hover{border-color:var(--navy)}
+.btn svg{flex:none}
+.paper{margin:16px;background:var(--paper);color:var(--paper-ink);border:1px solid #e7dfca;border-radius:6px;padding:30px 32px 34px;font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:15px;line-height:1.75;box-shadow:0 3px 14px rgba(60,50,20,.10);white-space:pre-wrap;word-break:break-word;min-height:420px}
+.paper .subj{font-weight:700}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#17202e;color:#fff;padding:11px 22px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:88vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.checklist{padding:4px 20px 18px}
+.checklist h3{font-size:13px;margin:10px 0 8px;color:var(--muted);letter-spacing:.08em}
+.checklist ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checklist li{font-size:13.5px;display:flex;gap:9px;align-items:flex-start;color:var(--ink)}
+.checklist li svg{flex:none;margin-top:3px;color:var(--teal)}
+
+/* ---------- pattern bank ---------- */
+.bank-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.search{position:relative;flex:1;min-width:200px;max-width:360px}
+.search input{width:100%;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);padding:10px 16px 10px 40px;font-size:14px}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.bank-count{font-size:13px;color:var(--muted)}
+.patterns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pattern{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px 16px}
+.pattern .en{font-family:"Source Serif 4",Georgia,serif;font-size:15px;line-height:1.55;font-weight:600}
+.pattern .cn{font-size:13px;color:var(--muted);margin-top:5px;line-height:1.55}
+.pattern .use{font-size:12px;color:var(--teal);margin-top:7px;background:var(--teal-soft);display:inline-block;padding:2px 9px;border-radius:999px}
+.pattern .row{display:flex;gap:8px;margin-top:11px;flex-wrap:wrap}
+.mini-btn{border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);border-radius:8px;padding:7px 13px;font-size:13px;cursor:pointer;font-weight:600;min-height:38px}
+.mini-btn:hover{border-color:var(--navy)}
+.mini-btn.insert{color:var(--teal);border-color:color-mix(in srgb, var(--teal) 40%, var(--line))}
+.empty-bank{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted);font-size:14px;grid-column:1/-1}
+
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .scenarios{grid-template-columns:1fr 1fr}
+  .layout{grid-template-columns:1fr}
+  .preview-panel{position:static}
+  .patterns{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .scenarios{grid-template-columns:1fr}
+  .grid2{grid-template-columns:1fr}
+  .paper{padding:22px 18px 26px;margin:12px;font-size:14.5px}
+  .top-note{display:none}
+  .wrap{padding:0 13px 44px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .toast{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-mark">L</div>
+      <div><b>LetterDesk</b><span>商务英语信函助手</span></div>
+    </div>
+    <div class="top-note">点开即用 · 不用下载<br><b>填表 → 生成 → 复制发送</b></div>
+  </div>
+
+  <header class="hero">
+    <h1>写一封像样的<em>英文商务信</em>，<br>不用再对着空白页发呆。</h1>
+    <p>选一个外贸场景，把产品、数量、价格这些空填上，右边立刻生成一封结构完整、用词地道的英文信函。48 个高频句型可以一键插入正文，写信的同时把句型也练了。</p>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>个常用场景</span></div>
+      <div class="stat"><b>48</b><span>个地道句型</span></div>
+      <div class="stat"><b>3</b><span>步生成一封信</span></div>
+    </div>
+    <div class="steps">
+      <span><b>1</b>选场景</span>
+      <span><b>2</b>填信息</span>
+      <span><b>3</b>复制或下载，粘贴到邮箱发送</span>
+    </div>
+  </header>
+
+  <div class="section-label">第一步 · 选择场景 Scenario</div>
+  <div class="scenarios" id="scenarios"></div>
+
+  <div class="layout">
+    <!-- form -->
+    <section class="panel" aria-label="填写信息">
+      <div class="panel-head">
+        <h2 id="formTitle">填写信息</h2>
+        <p>带示例的内容可以直接改，信函会实时跟着变。</p>
+      </div>
+      <div class="form-body">
+        <p class="subhead">双方信息</p>
+        <div class="grid2">
+          <div class="field"><label>你的姓名 <span>Your name</span></label><input id="f_senderName" value="Alex Chen"></div>
+          <div class="field"><label>你的职位 <span>Job title</span></label><input id="f_senderTitle" value="Sales Manager"></div>
+        </div>
+        <div class="field"><label>你的公司 <span>Your company</span></label><input id="f_senderCompany" value="Brightway Trading Co., Ltd."></div>
+        <div class="grid2">
+          <div class="field"><label>收件人姓名 <span>Recipient</span></label><input id="f_recipientName" value="Mr. James Miller"></div>
+          <div class="field"><label>写信日期 <span>Date</span></label><input id="f_date" type="date"></div>
+        </div>
+        <div class="field"><label>收件公司 <span>Recipient company</span></label><input id="f_recipientCompany" value="Miller Import Ltd."></div>
+
+        <hr class="divider">
+        <p class="subhead">本场景信息</p>
+        <div id="dynamicFields"></div>
+
+        <hr class="divider">
+        <p class="subhead">语气 Tone</p>
+        <div class="tone-row" id="toneRow">
+          <button type="button" class="tone-btn active" data-tone="formal">正式 Formal</button>
+          <button type="button" class="tone-btn" data-tone="friendly">友好 Friendly</button>
+          <button type="button" class="tone-btn" data-tone="firm">坚定 Firm</button>
+        </div>
+
+        <hr class="divider">
+        <div class="field" style="margin-bottom:0">
+          <label>补充一句 <span>从下方句型库点「插入正文」，句子会出现在这里，也可以自己写</span></label>
+          <textarea id="f_extra" placeholder="例如：We are a leading exporter of cotton garments with 10 years of experience."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- preview -->
+    <section class="panel preview-panel" aria-label="信函预览">
+      <div class="preview-bar"><b>信函预览 LETTER PREVIEW</b><span class="wc" id="wordCount"></span></div>
+      <div class="actions">
+        <button class="btn primary" id="copyBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+          复制全文
+        </button>
+        <button class="btn" id="downloadBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M4 21h16"/></svg>
+          下载 .txt
+        </button>
+        <button class="btn" id="resetBtn" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          恢复示例
+        </button>
+      </div>
+      <div class="paper" id="paper"></div>
+      <div class="checklist">
+        <h3>一封合格商务信的 7 个部件 — 你的信已全部包含</h3>
+        <ul id="checklist"></ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- pattern bank -->
+  <div class="section-label" style="margin-top:38px">句型库 · 当前场景的 8 个句型（共 48 个）</div>
+  <div class="bank-head">
+    <div class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="bankSearch" type="search" placeholder="搜全部 48 个句型：输入英文或中文，如 price / 价格">
+    </div>
+    <div class="bank-count" id="bankCount"></div>
+  </div>
+  <div class="patterns" id="patterns"></div>
+
+  <footer>
+    <span>LetterDesk 商务英语信函助手 · 询盘 / 报盘 / 订单 / 装运 / 催款 / 投诉 六大场景</span>
+    <span>句型出自外贸函电常用表达，生成内容请核对数字与日期后再发送。</span>
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ================= data ================= */
+var ICONS = {
+  enquiry: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v3l2 2"/></svg>',
+  offer: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6.5c-.8-1-2.6-1.5-5-1.5-3 0-5 1.3-5 3.2 0 4.6 10 2.4 10 7 0 1.9-2 3.3-5 3.3-2.6 0-4.4-.7-5.2-1.8"/></svg>',
+  order: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="m9 10 2 2 4-4"/></svg>',
+  shipping: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17h18l-1.8 4H5.4z"/><path d="M12 17V6"/><path d="M12 6h6l-1.5 4H12"/><path d="M6 17v-4h4v4"/></svg>',
+  payment: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>',
+  complaint: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4"/><path d="M12 17.5h.01"/></svg>'
+};
+
+var SCENARIOS = [
+{
+  id:"enquiry", name:"询盘", en:"Enquiry", desc:"向供应商问产品、价格和交期",
+  fields:[
+    {k:"product", label:"想采购的产品", en:"Product", def:"men's cotton shirts"},
+    {k:"quantity", label:"预计数量", en:"Quantity", def:"5,000 pieces"},
+    {k:"source", label:"从哪里了解到对方", en:"How you found them", def:"your website"},
+    {k:"needDate", label:"希望对方何时回复", en:"Reply by", def:"next Friday"}
+  ],
+  subject:function(v){ return "Enquiry for " + cap(v.product); },
+  body:function(v,t){
+    return [
+      openLine(t, "I am writing to enquire about " + v.product + ", which we saw on " + v.source + ".",
+                    "I hope you are well. I am writing to ask about " + v.product + ", which we found through " + v.source + ".",
+                    "We are interested in " + v.product + " and require the following information without delay."),
+      "We are a trading company planning to import about " + v.quantity + " for our market. Could you please send us your latest catalogue and price list, quoting your best prices on an FOB basis?",
+      "We would also like to know your minimum order quantity, your usual delivery time, and the payment terms you normally accept.",
+      "If your prices are competitive and the quality meets our requirements, we expect to place regular orders with you.",
+      closeLine(t, "We would appreciate a reply by " + v.needDate + ". Thank you for your attention, and we look forward to hearing from you.",
+                    "Please feel free to reply by " + v.needDate + " — we would love to hear from you.",
+                    "Please reply by " + v.needDate + " so that we can proceed without further delay.")
+    ];
+  },
+  patterns:[
+    {en:"We are interested in your ___, and would like to know more details.", cn:"我们对你们的……感兴趣，想了解更多细节。", use:"开场表明兴趣"},
+    {en:"Could you please send us your latest catalogue and price list?", cn:"请把最新目录和价目表发给我们好吗？", use:"索要资料"},
+    {en:"Please quote us your best price on an FOB basis.", cn:"请按 FOB 条件报你们的最低价。", use:"要求报价"},
+    {en:"What is your minimum order quantity (MOQ)?", cn:"你们的最小起订量是多少？", use:"问起订量"},
+    {en:"How long is the delivery time after we confirm the order?", cn:"确认订单后交货期多久？", use:"问交期"},
+    {en:"If your prices are competitive, we will place a trial order.", cn:"如果价格有竞争力，我们会先下一个试订单。", use:"给出合作前景"},
+    {en:"We came across your products at the Canton Fair.", cn:"我们在广交会上看到了你们的产品。", use:"说明信息来源"},
+    {en:"We would appreciate an early reply.", cn:"如能尽早回复，我们将不胜感激。", use:"礼貌催回复"}
+  ]
+},
+{
+  id:"offer", name:"报盘 / 报价", en:"Offer & Quotation", desc:"回复询盘，给出价格和交易条件",
+  fields:[
+    {k:"product", label:"产品", en:"Product", def:"men's cotton shirts, Art. No. MS-208"},
+    {k:"quantity", label:"数量", en:"Quantity", def:"5,000 pieces"},
+    {k:"price", label:"单价（含币种）", en:"Unit price", def:"USD 6.80 per piece"},
+    {k:"validity", label:"报价有效期", en:"Valid until", def:"December 20, 2026"},
+    {k:"delivery", label:"交货期", en:"Delivery", def:"30 days after receiving your order"},
+    {k:"payment", label:"付款方式", en:"Payment terms", def:"T/T with 30% deposit, balance before shipment"}
+  ],
+  subject:function(v){ return "Our Offer for " + cap(v.product.split(",")[0]); },
+  body:function(v,t){
+    return [
+      openLine(t, "Thank you for your enquiry of recent date. We are pleased to offer you the following goods, subject to our final confirmation.",
+                    "Thanks a lot for your enquiry! We are happy to quote as follows.",
+                    "With reference to your enquiry, we now offer you the following, subject to our final confirmation."),
+      "Item: " + v.product + ".\nQuantity: " + v.quantity + ".\nPrice: " + v.price + ", FOB Guangzhou.\nDelivery: " + v.delivery + ".\nPayment: " + v.payment + ".",
+      "This offer is valid until " + v.validity + ". All prices are based on the current cost of materials, so we recommend that you place your order as soon as possible.",
+      "Samples are available on request, and we can send them by courier within three working days.",
+      closeLine(t, "We hope this offer meets your requirements and look forward to receiving your order.",
+                    "We hope the price works for you — just let us know if you would like samples first.",
+                    "As the offer expires on " + v.validity + ", please confirm your order before that date.")
+    ];
+  },
+  patterns:[
+    {en:"Thank you for your enquiry. We are pleased to offer as follows.", cn:"感谢询盘，我们很乐意报盘如下。", use:"报盘开场"},
+    {en:"Our price is USD ___ per piece, FOB Guangzhou.", cn:"我们的价格是每件……美元，广州船上交货。", use:"报单价"},
+    {en:"This offer is valid until ___.", cn:"本报盘有效期至……。", use:"写有效期"},
+    {en:"The above price is subject to our final confirmation.", cn:"以上价格以我方最后确认为准。", use:"保留确认权"},
+    {en:"Payment is to be made by T/T with 30% deposit.", cn:"付款方式为电汇，30% 定金。", use:"写付款条件"},
+    {en:"Delivery will be made within 30 days after order confirmation.", cn:"订单确认后 30 天内交货。", use:"写交期"},
+    {en:"We can offer you a 5% discount on orders over 10,000 pieces.", cn:"订购 1 万件以上可享 5% 折扣。", use:"阶梯优惠"},
+    {en:"Prices may change if material costs rise sharply.", cn:"如原料成本大涨，价格可能调整。", use:"说明调价可能"}
+  ]
+},
+{
+  id:"order", name:"订单确认", en:"Order Confirmation", desc:"确认订单细节，请对方签字回传",
+  fields:[
+    {k:"orderNo", label:"订单号", en:"Order No.", def:"PO-2026-118"},
+    {k:"product", label:"产品", en:"Product", def:"men's cotton shirts, Art. No. MS-208"},
+    {k:"quantity", label:"数量", en:"Quantity", def:"5,000 pieces"},
+    {k:"price", label:"单价（含币种）", en:"Unit price", def:"USD 6.80 per piece"},
+    {k:"total", label:"总金额", en:"Total amount", def:"USD 34,000"},
+    {k:"deliveryDate", label:"要求交货日期", en:"Delivery date", def:"January 15, 2027"}
+  ],
+  subject:function(v){ return "Confirmation of Order " + v.orderNo; },
+  body:function(v,t){
+    return [
+      openLine(t, "We are pleased to confirm your order " + v.orderNo + " for the following goods.",
+                    "Great news — we are happy to confirm your order " + v.orderNo + " as follows.",
+                    "We hereby confirm order " + v.orderNo + ". Please check every detail carefully."),
+      "Product: " + v.product + ".\nQuantity: " + v.quantity + ".\nUnit price: " + v.price + ".\nTotal amount: " + v.total + ", FOB Guangzhou.",
+      "Production has been scheduled, and we will deliver the goods by " + v.deliveryDate + " as agreed. Packing: each piece in a polybag, 50 pieces per export carton.",
+      "Please sign and return one copy of the attached proforma invoice to confirm that all details are correct.",
+      closeLine(t, "Thank you for your order. We will keep you updated on production progress.",
+                    "Thanks for trusting us with this order — we will keep you posted at every step.",
+                    "Please return the signed copy within three working days so production can begin on schedule.")
+    ];
+  },
+  patterns:[
+    {en:"We are pleased to confirm your order No. ___.", cn:"我们很高兴确认你们的……号订单。", use:"确认订单开场"},
+    {en:"Please find attached the proforma invoice for your signature.", cn:"附件是形式发票，请签字。", use:"随附发票"},
+    {en:"Production will start as soon as we receive the deposit.", cn:"收到定金后立即开始生产。", use:"说明开工条件"},
+    {en:"Please check all the details and let us know if anything is wrong.", cn:"请核对所有细节，如有问题请告知。", use:"请对方核对"},
+    {en:"The goods will be ready for shipment by ___.", cn:"货物将于……前备好待运。", use:"承诺备货时间"},
+    {en:"Each piece is packed in a polybag, 50 pieces to a carton.", cn:"每件装一个胶袋，每 50 件装一箱。", use:"描述包装"},
+    {en:"We will inform you of the production progress every week.", cn:"我们会每周向你们汇报生产进度。", use:"进度沟通"},
+    {en:"Thank you for your order; we value this partnership.", cn:"感谢下单，我们珍视这次合作。", use:"致谢收尾"}
+  ]
+},
+{
+  id:"shipping", name:"装运通知", en:"Shipping Advice", desc:"货已发出，告知船名、提单和到港时间",
+  fields:[
+    {k:"orderNo", label:"订单号", en:"Order No.", def:"PO-2026-118"},
+    {k:"product", label:"产品", en:"Product", def:"men's cotton shirts"},
+    {k:"quantity", label:"数量", en:"Quantity", def:"5,000 pieces in 100 cartons"},
+    {k:"vessel", label:"船名 / 航班", en:"Vessel / Flight", def:"COSCO Shipping Pisces V.062"},
+    {k:"route", label:"航线（起运港 → 目的港）", en:"Route", def:"Guangzhou to Los Angeles"},
+    {k:"etd", label:"开船日期 ETD", en:"ETD", def:"December 18, 2026"},
+    {k:"eta", label:"预计到港 ETA", en:"ETA", def:"January 5, 2027"}
+  ],
+  subject:function(v){ return "Shipping Advice for Order " + v.orderNo; },
+  body:function(v,t){
+    return [
+      openLine(t, "We are pleased to advise you that the goods under your order " + v.orderNo + " have been shipped.",
+                    "Good news — your goods under order " + v.orderNo + " are on their way!",
+                    "Please be advised that the goods under order " + v.orderNo + " were shipped as scheduled."),
+      "Details are as follows:\nGoods: " + v.product + ", " + v.quantity + ".\nVessel: " + v.vessel + ".\nRoute: " + v.route + ".\nETD: " + v.etd + "; ETA: " + v.eta + ".",
+      "A full set of shipping documents, including the bill of lading, commercial invoice and packing list, will be sent to you by courier today.",
+      "Please arrange insurance and customs clearance in good time so that you can take delivery as soon as the vessel arrives.",
+      closeLine(t, "We hope the goods will reach you in good condition and look forward to your confirmation of receipt.",
+                    "Hope everything arrives safely — please let us know once you receive the goods.",
+                    "Please confirm receipt of the documents and the goods in writing.")
+    ];
+  },
+  patterns:[
+    {en:"We are pleased to advise you that the goods have been shipped.", cn:"我们高兴地通知你们，货物已经装运。", use:"通知已发货"},
+    {en:"The goods were loaded on board the vessel ___ on ___.", cn:"货物已于……装上……轮。", use:"写装船信息"},
+    {en:"ETD is December 18 and ETA January 5.", cn:"预计 12 月 18 日开船，1 月 5 日到港。", use:"写船期"},
+    {en:"A copy of the bill of lading is attached for your reference.", cn:"附件是提单副本，供参考。", use:"随附提单"},
+    {en:"The shipping documents will be sent by DHL today.", cn:"装运单据今天用 DHL 寄出。", use:"寄单据"},
+    {en:"Please arrange customs clearance in advance.", cn:"请提前安排清关。", use:"提醒清关"},
+    {en:"The container number is CSNU 603882-1.", cn:"集装箱号是 CSNU 603882-1。", use:"给柜号"},
+    {en:"We hope the goods will arrive in good condition.", cn:"希望货物完好无损地到达。", use:"良好祝愿收尾"}
+  ]
+},
+{
+  id:"payment", name:"付款催款", en:"Payment Reminder", desc:"礼貌而坚定地提醒对方付清货款",
+  fields:[
+    {k:"invoiceNo", label:"发票号", en:"Invoice No.", def:"INV-2026-118"},
+    {k:"amount", label:"应付金额", en:"Amount due", def:"USD 23,800"},
+    {k:"dueDate", label:"原定付款日期", en:"Due date", def:"November 25, 2026"},
+    {k:"orderRef", label:"对应订单", en:"Order reference", def:"PO-2026-118 (5,000 pieces of men's cotton shirts)"}
+  ],
+  subject:function(v){ return "Payment Reminder for Invoice " + v.invoiceNo; },
+  body:function(v,t){
+    return [
+      openLine(t, "We are writing with regard to invoice " + v.invoiceNo + " for " + v.amount + ", relating to order " + v.orderRef + ".",
+                    "I hope everything is going well at your end. I am writing about a small matter — invoice " + v.invoiceNo + " for " + v.amount + ".",
+                    "Our records show that invoice " + v.invoiceNo + " for " + v.amount + " remains unpaid."),
+      "According to our agreed terms, payment was due on " + v.dueDate + ". As we have not yet received it, we would be grateful if you could look into the matter.",
+      "If payment has already been made, please send us a copy of the bank slip so that we can update our records. If not, we would appreciate payment within the next seven days.",
+      "Should there be any problem with the invoice or the goods, please let us know at once so that we can solve it together.",
+      closeLine(t, "Thank you for your cooperation, and we look forward to receiving your payment soon.",
+                    "Thanks a lot for your help with this — we really appreciate it.",
+                    "Please note that further shipments may be held until this balance is settled. We trust this will not be necessary.")
+    ];
+  },
+  patterns:[
+    {en:"We are writing with regard to invoice No. ___ for USD ___.", cn:"我们写信是关于……号发票，金额……美元。", use:"催款开场点题"},
+    {en:"Payment was due on ___, but we have not yet received it.", cn:"付款日是……，但我们至今还没收到。", use:"指出已逾期"},
+    {en:"Could you please look into the matter at your convenience?", cn:"请你们方便时查一下这件事好吗？", use:"礼貌请对方核查"},
+    {en:"If payment has already been made, please ignore this letter.", cn:"如果已经付款，请忽略此信。", use:"留台阶"},
+    {en:"Please send us a copy of the bank slip for our records.", cn:"请把银行水单复印件发给我们存档。", use:"索要付款凭证"},
+    {en:"We would appreciate payment within seven days.", cn:"如能在 7 天内付款，我们将不胜感激。", use:"给出新期限"},
+    {en:"Further shipments may be held until the balance is settled.", cn:"余款结清前，后续发货可能暂停。", use:"坚定版警告"},
+    {en:"If there is any problem, please let us know so we can solve it together.", cn:"如有任何问题请告知，我们一起解决。", use:"缓和气氛"}
+  ]
+},
+{
+  id:"complaint", name:"投诉与索赔", en:"Complaint & Claim", desc:"货不对板时，有理有据地提出索赔",
+  fields:[
+    {k:"orderNo", label:"订单号", en:"Order No.", def:"PO-2026-118"},
+    {k:"product", label:"产品", en:"Product", def:"men's cotton shirts"},
+    {k:"problem", label:"出现的问题", en:"Problem", def:"200 pieces were found with colour differences, and 50 pieces had loose stitching"},
+    {k:"evidence", label:"证据", en:"Evidence", def:"photos and an inspection report from SGS"},
+    {k:"solution", label:"希望的解决方案", en:"Requested solution", def:"a replacement of the faulty pieces in the next shipment, or a 10% price reduction"}
+  ],
+  subject:function(v){ return "Complaint Regarding Order " + v.orderNo; },
+  body:function(v,t){
+    return [
+      openLine(t, "We regret to inform you that the " + v.product + " received under order " + v.orderNo + " are not in satisfactory condition.",
+                    "I am sorry to write with bad news: something went wrong with the " + v.product + " under order " + v.orderNo + ".",
+                    "We must bring to your attention a serious problem with the " + v.product + " supplied under order " + v.orderNo + "."),
+      "On inspection, " + v.problem + ". This is well below the standard of the samples you sent us, and some of the goods cannot be sold in our market.",
+      "As evidence, we are attaching " + v.evidence + ". The facts are clear, and we trust you will take this matter seriously.",
+      "To settle this claim, we ask for " + v.solution + ". We believe this is a fair solution for both sides.",
+      closeLine(t, "We value our partnership and hope this matter can be settled quickly and amicably. Please reply within seven days.",
+                    "We really value working with you, and we hope we can sort this out quickly and stay good partners.",
+                    "Please confirm your solution within seven days, failing which we will have to consider other measures.")
+    ];
+  },
+  patterns:[
+    {en:"We regret to inform you that the goods are not in satisfactory condition.", cn:"很遗憾地通知你们，货物状况不令人满意。", use:"投诉开场"},
+    {en:"On inspection, 200 pieces were found damaged.", cn:"经检验，发现 200 件有破损。", use:"描述检验结果"},
+    {en:"The quality is well below the standard of the samples.", cn:"质量远低于样品的标准。", use:"指出与样品不符"},
+    {en:"We are attaching photos as evidence.", cn:"附件是照片作为证据。", use:"提供证据"},
+    {en:"We ask for a replacement of the faulty goods.", cn:"我们要求更换有问题的货物。", use:"提出换货"},
+    {en:"Alternatively, we would accept a 10% price reduction.", cn:"或者，我们可以接受降价 10%。", use:"给出备选方案"},
+    {en:"We hope this matter can be settled amicably.", cn:"希望此事能友好解决。", use:"缓和收尾"},
+    {en:"Please reply within seven days with your solution.", cn:"请在 7 天内回复你们的解决方案。", use:"限定回复时间"}
+  ]
+}
+];
+
+var CHECKLIST = ["发件人姓名 + 职位 + 公司（落款）","收件人称呼 Dear …（顶格、正规）","主题行 Subject（说清这封信干什么）","事由段（为什么写这封信）","细节段（产品 / 数量 / 价格 / 日期）","诉求段（希望对方做什么）","结束语 + Yours sincerely 签名档"];
+
+/* ================= state ================= */
+var currentId = "enquiry";
+var tone = "formal";
+var defaultsSnapshot = null;
+
+function $(id){ return document.getElementById(id); }
+function cap(s){ s = (s||"").trim(); return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
+function scenario(){ for (var i=0;i<SCENARIOS.length;i++) if (SCENARIOS[i].id===currentId) return SCENARIOS[i]; return SCENARIOS[0]; }
+
+function fmtDate(iso){
+  if(!iso) return "";
+  var d = new Date(iso + "T00:00:00");
+  if(isNaN(d)) return iso;
+  var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  return months[d.getMonth()] + " " + d.getDate() + ", " + d.getFullYear();
+}
+function openLine(t, formal, friendly, firm){ return t==="friendly" ? friendly : (t==="firm" ? firm : formal); }
+function closeLine(t, formal, friendly, firm){ return t==="friendly" ? friendly : (t==="firm" ? firm : formal); }
+function closingWord(){
+  if(tone==="friendly") return "Best regards";
+  if(tone==="firm") return "Yours faithfully";
+  return "Yours sincerely";
+}
+
+/* ================= render: scenarios ================= */
+function renderScenarios(){
+  $("scenarios").innerHTML = SCENARIOS.map(function(s){
+    return '<button type="button" class="scenario' + (s.id===currentId ? " active" : "") + '" data-id="' + s.id + '">' +
+      '<span class="ic">' + ICONS[s.id] + '</span>' +
+      '<span><b>' + s.name + '<small>' + s.en.toUpperCase() + '</small></b><p>' + s.desc + '</p></span></button>';
+  }).join("");
+  var btns = document.querySelectorAll(".scenario");
+  for (var i=0;i<btns.length;i++){
+    btns[i].addEventListener("click", function(){
+      currentId = this.getAttribute("data-id");
+      renderScenarios(); renderFields(); renderPatterns(); renderLetter();
+      document.querySelector(".layout").scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  }
+}
+
+/* ================= render: fields ================= */
+function renderFields(){
+  var s = scenario();
+  $("formTitle").textContent = "填写信息 · " + s.name;
+  $("dynamicFields").innerHTML = s.fields.map(function(f){
+    return '<div class="field"><label>' + f.label + ' <span>' + f.en + '</span></label>' +
+      '<input id="df_' + f.k + '" value="' + f.def.replace(/"/g,"&quot;") + '"></div>';
+  }).join("");
+  var inputs = $("dynamicFields").querySelectorAll("input");
+  for (var i=0;i<inputs.length;i++) inputs[i].addEventListener("input", renderLetter);
+}
+
+/* ================= letter ================= */
+function values(){
+  var v = {};
+  var s = scenario();
+  v.senderName = $("f_senderName").value.trim();
+  v.senderTitle = $("f_senderTitle").value.trim();
+  v.senderCompany = $("f_senderCompany").value.trim();
+  v.recipientName = $("f_recipientName").value.trim();
+  v.recipientCompany = $("f_recipientCompany").value.trim();
+  v.date = fmtDate($("f_date").value);
+  v.extra = $("f_extra").value.trim();
+  s.fields.forEach(function(f){
+    var el = $("df_" + f.k);
+    v[f.k] = el ? el.value.trim() : f.def;
+  });
+  return v;
+}
+
+function buildLetter(){
+  var s = scenario();
+  var v = values();
+  var lines = [];
+  if (v.senderCompany) lines.push(v.senderCompany);
+  if (v.date) lines.push(v.date);
+  lines.push("");
+  lines.push("Subject: " + s.subject(v));
+  lines.push("");
+  lines.push("Dear " + (v.recipientName || "Sir or Madam") + ",");
+  lines.push("");
+  var paras = s.body(v, tone);
+  paras.forEach(function(p){ lines.push(p); lines.push(""); });
+  if (v.extra){ lines.push(v.extra); lines.push(""); }
+  lines.push(closingWord() + ",");
+  lines.push(v.senderName);
+  if (v.senderTitle) lines.push(v.senderTitle);
+  if (v.senderCompany) lines.push(v.senderCompany);
+  return lines.join("\n").replace(/\n{3,}/g,"\n\n");
+}
+
+function renderLetter(){
+  var text = buildLetter();
+  /* subject line bolded via escaping then wrapping */
+  var esc = text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  esc = esc.replace(/^(Subject: .*)$/m, '<span class="subj">$1</span>');
+  $("paper").innerHTML = esc;
+  var words = text.trim().split(/\s+/).filter(Boolean).length;
+  $("wordCount").textContent = words + " words";
+}
+
+/* ================= patterns ================= */
+function allPatterns(){
+  var out = [];
+  SCENARIOS.forEach(function(s){
+    s.patterns.forEach(function(p){ out.push({scene:s.name, en:p.en, cn:p.cn, use:p.use}); });
+  });
+  return out;
+}
+function renderPatterns(){
+  var q = $("bankSearch").value.trim().toLowerCase();
+  var list, label;
+  if (q){
+    list = allPatterns().filter(function(p){
+      return p.en.toLowerCase().indexOf(q) > -1 || p.cn.indexOf(q) > -1 || p.use.indexOf(q) > -1;
+    });
+    label = "在全部 48 个句型中找到 " + list.length + " 个";
+  } else {
+    var s = scenario();
+    list = s.patterns.map(function(p){ return {scene:s.name, en:p.en, cn:p.cn, use:p.use}; });
+    label = "当前场景：" + s.name + " · 8 个句型（六个场景共 48 个）";
+  }
+  $("bankCount").textContent = label;
+  if (!list.length){
+    $("patterns").innerHTML = '<div class="empty-bank">没找到匹配的句型，换个关键词试试，比如 price、order、付款、交期。</div>';
+    return;
+  }
+  $("patterns").innerHTML = list.map(function(p, i){
+    return '<div class="pattern">' +
+      '<div class="en">' + p.en.replace(/</g,"&lt;") + '</div>' +
+      '<div class="cn">' + p.cn + '</div>' +
+      '<span class="use">' + (q ? p.scene + " · " : "") + p.use + '</span>' +
+      '<div class="row">' +
+        '<button type="button" class="mini-btn" data-copy="' + i + '">复制句型</button>' +
+        '<button type="button" class="mini-btn insert" data-insert="' + i + '">插入正文</button>' +
+      '</div></div>';
+  }).join("");
+  var copyBtns = $("patterns").querySelectorAll("[data-copy]");
+  var insBtns = $("patterns").querySelectorAll("[data-insert]");
+  function bind(btns, attr, fn){
+    for (var i=0;i<btns.length;i++){
+      btns[i].addEventListener("click", function(){ fn(list[parseInt(this.getAttribute(attr),10)]); });
+    }
+  }
+  bind(copyBtns, "data-copy", function(p){ copyText(p.en, "句型已复制，去邮箱或练习本上用吧"); });
+  bind(insBtns, "data-insert", function(p){
+    var box = $("f_extra");
+    var sentence = p.en.replace(/___/g, "…");
+    box.value = (box.value.trim() ? box.value.trim() + " " : "") + sentence;
+    renderLetter();
+    toast("已插入正文，记得把 … 换成你的内容");
+    document.querySelector(".preview-panel").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+}
+
+/* ================= actions ================= */
+var toastTimer = null;
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function copyText(text, msg){
+  function done(){ toast(msg || "已复制"); }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch(e){ toast("复制失败，请长按预览文字手动复制"); }
+    document.body.removeChild(ta);
+  }
+}
+
+function snapshotDefaults(){
+  defaultsSnapshot = {
+    senderName: $("f_senderName").value, senderTitle: $("f_senderTitle").value,
+    senderCompany: $("f_senderCompany").value, recipientName: $("f_recipientName").value,
+    recipientCompany: $("f_recipientCompany").value, date: $("f_date").value
+  };
+}
+
+/* ================= init ================= */
+(function init(){
+  var today = new Date();
+  var iso = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0") + "-" + String(today.getDate()).padStart(2,"0");
+  $("f_date").value = iso;
+  snapshotDefaults();
+
+  $("checklist").innerHTML = CHECKLIST.map(function(c){
+    return '<li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>' + c + '</span></li>';
+  }).join("");
+
+  renderScenarios();
+  renderFields();
+  renderPatterns();
+  renderLetter();
+
+  ["f_senderName","f_senderTitle","f_senderCompany","f_recipientName","f_recipientCompany","f_date","f_extra"].forEach(function(id){
+    $(id).addEventListener("input", renderLetter);
+    $(id).addEventListener("change", renderLetter);
+  });
+  $("bankSearch").addEventListener("input", renderPatterns);
+
+  var toneBtns = $("toneRow").querySelectorAll(".tone-btn");
+  for (var i=0;i<toneBtns.length;i++){
+    toneBtns[i].addEventListener("click", function(){
+      tone = this.getAttribute("data-tone");
+      for (var j=0;j<toneBtns.length;j++) toneBtns[j].classList.toggle("active", toneBtns[j]===this);
+      renderLetter();
+    });
+  }
+
+  $("copyBtn").addEventListener("click", function(){
+    copyText(buildLetter(), "整封信已复制，去邮箱粘贴就能发");
+  });
+  $("downloadBtn").addEventListener("click", function(){
+    var s = scenario();
+    var blob = new Blob([buildLetter()], {type:"text/plain;charset=utf-8"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "LetterDesk-" + s.id + "-letter.txt";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 800);
+    toast("已下载为 .txt 文件");
+  });
+  $("resetBtn").addEventListener("click", function(){
+    if (defaultsSnapshot){
+      $("f_senderName").value = defaultsSnapshot.senderName;
+      $("f_senderTitle").value = defaultsSnapshot.senderTitle;
+      $("f_senderCompany").value = defaultsSnapshot.senderCompany;
+      $("f_recipientName").value = defaultsSnapshot.recipientName;
+      $("f_recipientCompany").value = defaultsSnapshot.recipientCompany;
+      $("f_date").value = defaultsSnapshot.date;
+    }
+    $("f_extra").value = "";
+    renderFields(); renderLetter();
+    toast("已恢复示例内容");
+  });
+})();
+</script>
+</body>
+</html>
